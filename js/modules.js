@@ -72,6 +72,13 @@ const MODULES = {
         desc: 'AI工具、模型、API、学习资源',
         color: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
         tags: ['ai', 'ml', 'gpt', 'model']
+    },
+    proworkflows: {
+        id: 'proworkflows',
+        title: '👨‍💻 大佬工作流',
+        desc: '知名开发者的工具链、工作流与效率配置推荐',
+        color: 'linear-gradient(135deg, #f5af19 0%, #f12711 100%)',
+        tags: ['proworkflows', 'workflow', 'productivity', 'setup']
     }
 };
 
@@ -1823,6 +1830,176 @@ const SITES_DATABASE = [
         desc: 'AI代码搜索和理解',
         tags: ['ai', 'devtools', 'search'],
         icon: '🔍'
+    },
+
+    // ========== 大佬工作流推荐 ==========
+    {
+        id: 'theprimeagen-workflow',
+        name: 'ThePrimeagen 工作流',
+        url: 'https://www.youtube.com/@ThePrimeagen',
+        desc: 'Neovim + tmux + Linux 终端极客工作流，高性能编程环境配置，键位映射优化大师',
+        tags: ['proworkflows', 'devtools', 'editor'],
+        icon: '👾',
+        proInfo: {
+            name: 'ThePrimeagen',
+            title: 'Netflix 性能工程师 / 极客流',
+            tools: ['Neovim', 'tmux', 'Arch Linux', 'Rust', 'TypeScript'],
+            philosophy: '键盘流、极致效率、终端优先'
+        }
+    },
+    {
+        id: 'kentcdodds-workflow',
+        name: 'Kent C. Dodds 工作流',
+        url: 'https://kentcdodds.com/',
+        desc: 'React 测试驱动开发工作流，EpicWeb 创始人，重视测试和自动化，VS Code 重度用户',
+        tags: ['proworkflows', 'frontend', 'devtools'],
+        icon: '🧪',
+        proInfo: {
+            name: 'Kent C. Dodds',
+            title: 'EpicWeb 创始人 / React 专家',
+            tools: ['VS Code', 'React', 'Testing Library', 'Playwright', 'Remix'],
+            philosophy: '测试优先、教学驱动、开源贡献'
+        }
+    },
+    {
+        id: 'dan-abramov-workflow',
+        name: 'Dan Abramov 工作流',
+        url: 'https://overreacted.io/',
+        desc: 'React 核心团队成员，注重代码质量和思考深度，简约而优雅的开发环境配置',
+        tags: ['proworkflows', 'frontend', 'devtools'],
+        icon: '⚛️',
+        proInfo: {
+            name: 'Dan Abramov',
+            title: 'React 核心团队 / Redux 作者',
+            tools: ['VS Code', 'React', 'JavaScript', 'TypeScript', 'Node.js'],
+            philosophy: '深度思考、简约至上、组件化思维'
+        }
+    },
+    {
+        id: 'ryan-dahl-workflow',
+        name: 'Ryan Dahl 工作流',
+        url: 'https://tinyclouds.org/',
+        desc: 'Node.js 和 Deno 创造者，Rust + TypeScript 技术栈，极简主义命令行工具流',
+        tags: ['proworkflows', 'backend', 'devtools'],
+        icon: '🦕',
+        proInfo: {
+            name: 'Ryan Dahl',
+            title: 'Node.js & Deno 创造者',
+            tools: ['Deno', 'Rust', 'TypeScript', 'Vim', 'Linux'],
+            philosophy: '安全优先、简单即美、标准之上'
+        }
+    },
+    {
+        id: 'simon-willison-workflow',
+        name: 'Simon Willison 工作流',
+        url: 'https://simonwillison.net/',
+        desc: 'AI 辅助编程先驱，Datasette 创始人，Python + LLM 工具链，博客驱动开发',
+        tags: ['proworkflows', 'ai', 'backend'],
+        icon: '🐍',
+        proInfo: {
+            name: 'Simon Willison',
+            title: 'Datasette 创始人 / Django 联合创始人',
+            tools: ['Python', 'Datasette', 'LLM', 'GitHub Copilot', 'SQLite'],
+            philosophy: 'AI 增强、数据驱动、快速原型'
+        }
+    },
+    {
+        id: 'fireship-workflow',
+        name: 'Fireship 工作流',
+        url: 'https://fireship.io/',
+        desc: '现代 Web 开发速通教程，Angular 专家转全栈，VS Code + Chrome DevTools 极致运用',
+        tags: ['proworkflows', 'frontend', 'learning'],
+        icon: '🔥',
+        proInfo: {
+            name: 'Jeff Delaney (Fireship)',
+            title: 'Fireship.io 创始人',
+            tools: ['VS Code', 'Angular', 'Firebase', 'TypeScript', 'Node.js'],
+            philosophy: '快速学习、实战为王、现代工具链'
+        }
+    },
+    {
+        id: 't3dotgg-workflow',
+        name: 'Theo (t3dotgg) 工作流',
+        url: 'https://www.youtube.com/@t3dotgg',
+        desc: 'T3 Stack 推广者，Next.js + tRPC + Prisma 全栈工作流，现代 TypeScript 生态倡导者',
+        tags: ['proworkflows', 'frontend', 'backend'],
+        icon: '📐',
+        proInfo: {
+            name: 'Theo Browne',
+            title: 'T3 Stack / Ping.gg 创始人',
+            tools: ['Next.js', 'TypeScript', 'tRPC', 'Prisma', 'TailwindCSS'],
+            philosophy: '类型安全、全栈 TypeScript、现代 Web'
+        }
+    },
+    {
+        id: 'jason-lengstorf-workflow',
+        name: 'Jason Lengstorf 工作流',
+        url: 'https://www.learnwithjason.dev/',
+        desc: 'Learn With Jason 直播教学平台，Jamstack 专家，Netlify 开发者体验VP，重视内容创作',
+        tags: ['proworkflows', 'frontend', 'community'],
+        icon: '🎸',
+        proInfo: {
+            name: 'Jason Lengstorf',
+            title: 'Learn With Jason 主持人 / Netlify DX VP',
+            tools: ['React', 'Svelte', 'Astro', '11ty', 'Netlify'],
+            philosophy: '边教边学、内容创作、社区优先'
+        }
+    },
+    {
+        id: 'shawn-wang-workflow',
+        name: 'Shawn Wang (swyx) 工作流',
+        url: 'https://www.swyx.io/',
+        desc: '开发者体验 (DX) 专家，TypeScript 布道者，Cursor 和 AI 工具早期采用者，Latent Space 播客主持',
+        tags: ['proworkflows', 'devtools', 'ai'],
+        icon: '🎙️',
+        proInfo: {
+            name: 'Shawn Wang (swyx)',
+            title: 'DX 专家 / smol.ai 创始人',
+            tools: ['Cursor', 'TypeScript', 'React', 'Svelte', 'AI Tools'],
+            philosophy: '开发者体验、AI 赋能、终身学习'
+        }
+    },
+    {
+        id: 'cassidoo-workflow',
+        name: 'Cassidy Williams 工作flow',
+        url: 'https://cassidoo.co/',
+        desc: 'Contenda 创始人，React 核心社区成员，代码 Newsletter 作者，React + Remix 工作流',
+        tags: ['proworkflows', 'frontend', 'community'],
+        icon: '🎯',
+        proInfo: {
+            name: 'Cassidy Williams',
+            title: 'Contenda 创始人 / React 社区',
+            tools: ['React', 'Remix', 'Netlify', 'TypeScript', 'GraphQL'],
+            philosophy: '代码即内容、社区建设、持续输出'
+        }
+    },
+    {
+        id: 'traversy-workflow',
+        name: 'Brad Traversy 工作流',
+        url: 'https://www.traversymedia.com/',
+        desc: 'Traversy Media 创始人，全栈 Web 开发教程大神，MERN 栈推广者，实用主义工作流',
+        tags: ['proworkflows', 'frontend', 'backend'],
+        icon: '💻',
+        proInfo: {
+            name: 'Brad Traversy',
+            title: 'Traversy Media 创始人',
+            tools: ['VS Code', 'MERN Stack', 'Next.js', 'TailwindCSS', 'Node.js'],
+            philosophy: '实用至上、全栈精通、教学相长'
+        }
+    },
+    {
+        id: 'sindre-sorhus-workflow',
+        name: 'Sindre Sorhus 工作流',
+        url: 'https://sindresorhus.com/',
+        desc: 'Node.js 模块之王，1000+ npm 包作者，Swift + macOS 开发，极简主义和自动化践行者',
+        tags: ['proworkflows', 'devtools', 'backend'],
+        icon: '🦄',
+        proInfo: {
+            name: 'Sindre Sorhus',
+            title: '开源超级贡献者 / npm 模块之王',
+            tools: ['Node.js', 'Swift', 'macOS', 'Automation', 'CLI'],
+            philosophy: '自动化一切、极简设计、高质量代码'
+        }
     }
 ];
 

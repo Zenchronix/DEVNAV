@@ -1,21 +1,47 @@
-# Craft ◈
+# DevNav ◈
 
-**Developer Tools Collection** - Curated resources for designers and developers
+**Developer Navigation** - Curated resources, tools, and pro workflows for developers
 
-![Version](https://img.shields.io/badge/version-3.0-6366f1?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.1-6366f1?style=flat-square)
 ![Sites](https://img.shields.io/badge/sites-200+-22c55e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-a855f7?style=flat-square)
 
-## ✨ Design Philosophy
+🌐 **Live Demo**: [https://devnav.netlify.app](https://devnav.netlify.app)
 
-Craft is designed with extreme minimalism inspired by **Linear** and **Raycast**:
+---
+
+## ✨ Features
+
+### 🎨 Design Philosophy
+
+DevNav is designed with extreme minimalism inspired by **Linear** and **Raycast**:
 
 - **◈ Subtle Glassmorphism** - Deep translucent layers, not flashy
-- **— Micro Accents** - Tiny colored edges, almost invisible boundaries  
+- **— Micro Accents** - Tiny colored edges, almost invisible boundaries
 - **⌘ Productivity Grid** - Fine dot grid background, dev-tool aesthetic
 - **✦ Breathing Space** - Generous whitespace, clear hierarchy
 - **◇ Hover Glow** - Local gradient bloom on interaction
 - **◎ Monospace Details** - JetBrains Mono for that technical feel
+
+### 👨‍💻 Pro Workflows (New!)
+
+Explore famous developers' toolchain and productivity setups:
+
+- **ThePrimeagen** - Neovim + tmux terminal wizard
+- **Kent C. Dodds** - Testing-driven React workflow
+- **Dan Abramov** - React core team minimalist setup
+- **Ryan Dahl** - Deno + Rust creator's config
+- **Simon Willison** - AI-enhanced Python workflow
+- **And 7 more pros...**
+
+### 💼 My Workflows
+
+Create custom collections of your favorite tools:
+- Create up to 6 personal workflows
+- Add any site to your workflow
+- Organize tools by project or task
+
+---
 
 ## ⌨️ Keyboard Shortcuts
 
@@ -26,6 +52,8 @@ Craft is designed with extreme minimalism inspired by **Linear** and **Raycast**
 | `1` | Modules view |
 | `2` | Popular view |
 | `3` | All sites view |
+
+---
 
 ## 🗂️ Categories
 
@@ -41,6 +69,9 @@ Craft is designed with extreme minimalism inspired by **Linear** and **Raycast**
 | **Learning** | MDN, Roadmaps, Courses... |
 | **Community** | GitHub, Stack Overflow... |
 | **API** | RapidAPI, Stripe, Auth0... |
+| **👨‍💻 Pro Workflows** | Famous devs' setups... |
+
+---
 
 ## 🚀 Quick Start
 
@@ -52,6 +83,8 @@ open index.html
 python3 -m http.server 8080
 ```
 
+---
+
 ## 🛠️ Tech Stack
 
 - HTML5 Semantic
@@ -60,20 +93,34 @@ python3 -m http.server 8080
 - LocalStorage
 - Inter + JetBrains Mono
 
+---
+
 ## 📁 Structure
 
 ```
-Craft/
-├── index.html
+DevNav/
+├── index.html              # Main entry
 ├── css/
-│   └── craft-style.css    # Linear/Raycast inspired
+│   └── devnav-style.css    # Linear/Raycast inspired styles
 ├── js/
-│   ├── modules.js         # 200+ tools data
-│   └── app.js             # Interactions
+│   ├── modules.js          # 200+ tools + 12 pro workflows data
+│   ├── app.js              # Core interactions
+│   └── i18n.js             # I18n (zh/en)
+├── netlify.toml            # Deployment config
 └── README.md
 ```
 
+---
+
 ## 📝 Changelog
+
+### v3.1
+- ✨ Added **Pro Workflows** section - 12 famous developers' setups
+- ✨ Added **My Workflows** feature - create custom collections
+- ✨ Added tooltip hints for action buttons
+- ✨ Added Enter key support for creating workflows
+- 🎨 Enhanced card design for pro workflows
+- 🌍 Improved i18n support
 
 ### v3.0
 - Complete visual redesign
@@ -88,10 +135,20 @@ Craft/
 ### v1.0
 - Initial release
 
+---
+
+## 🚀 Deployment
+
+This project is deployed on **Netlify**.
+
+See [DEPLOY.md](DEPLOY.md) for detailed deployment instructions.
+
+---
+
 ## 📄 License
 
 MIT - Free to use, modify, share.
 
 ---
 
-**Craft** ◈ Built for developers
+**DevNav** ◈ Built for developers

@@ -28,6 +28,8 @@ function setupEventListeners() {
 
     // 导航按钮
     document.getElementById('btnModules').addEventListener('click', () => switchView('modules'));
+    document.getElementById('btnWorkflow').addEventListener('click', () => switchView('workflow'));
+    document.getElementById('btnProWorkflows').addEventListener('click', () => switchView('proworkflows'));
     document.getElementById('btnAll').addEventListener('click', () => switchView('all'));
     document.getElementById('btnPopular').addEventListener('click', () => switchView('popular'));
 }
@@ -40,7 +42,17 @@ function switchView(view) {
     document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('active');
     });
-    document.getElementById(`btn${view.charAt(0).toUpperCase() + view.slice(1)}`).classList.add('active');
+
+    // 按钮 ID 映射（处理特殊命名）
+    const btnIdMap = {
+        'modules': 'btnModules',
+        'workflow': 'btnWorkflow',
+        'proworkflows': 'btnProWorkflows',
+        'all': 'btnAll',
+        'popular': 'btnPopular'
+    };
+    const btnId = btnIdMap[view] || `btn${view.charAt(0).toUpperCase() + view.slice(1)}`;
+    document.getElementById(btnId).classList.add('active');
 
     // 渲染对应视图
     const mainContent = document.getElementById('mainContent');
@@ -49,6 +61,12 @@ function switchView(view) {
     switch(view) {
         case 'modules':
             renderModules();
+            break;
+        case 'workflow':
+            renderWorkflowView();
+            break;
+        case 'proworkflows':
+            renderProWorkflowsView();
             break;
         case 'all':
             renderAllSites();
@@ -64,7 +82,7 @@ function renderModules() {
     const mainContent = document.getElementById('mainContent');
     mainContent.innerHTML = '';
 
-    // 按顺序渲染每个模块
+    // 按顺序渲染每个模块（不包含大佬工作流，它有自己的独立视图）
     const moduleOrder = ['frontend', 'backend', 'mobile', 'design', 'devtools', 'ai', 'cloud', 'learning', 'community', 'api'];
 
     moduleOrder.forEach(moduleId => {
@@ -344,6 +362,11 @@ function renderSearchResults(results) {
 
 // ==================== 网站卡片 ====================
 function createSiteCard(site) {
+    // 如果是大佬工作流，使用特殊的卡片渲染
+    if (site.tags.includes('proworkflows') && site.proInfo) {
+        return createProWorkflowCard(site);
+    }
+
     const card = document.createElement('div');
     card.className = 'site-card';
     card.dataset.id = site.id;
@@ -353,17 +376,68 @@ function createSiteCard(site) {
         `<span class="tag">${getTagLabel(tag)}</span>`
     ).join('');
 
+    // 检查是否已在工作流中
+    const workflows = getWorkflowsForSite(site.id);
+    const inWorkflow = workflows.length > 0;
+
     card.innerHTML = `
         <div class="card-header">
             <div class="card-icon">${site.icon || '🔗'}</div>
             <div class="card-actions">
-                <button class="action-btn" onclick="event.stopPropagation(); copyUrl('${site.url}')" title="复制链接">📋</button>
-                <button class="action-btn" onclick="event.stopPropagation(); toggleFavorite('${site.id}')" title="收藏">${isFavorite(site.id) ? '⭐' : '☆'}</button>
+                <button class="action-btn tooltip-btn" onclick="event.stopPropagation(); copyUrl('${site.url}')" data-tooltip="${t('tooltip.copyUrl')}">📋</button>
+                <button class="action-btn ${inWorkflow ? 'active' : ''} tooltip-btn" onclick="event.stopPropagation(); showWorkflowModal('${site.id}')" data-tooltip="${t('tooltip.addToWorkflow')}">${inWorkflow ? '✓' : '+'}</button>
             </div>
         </div>
         <h3 class="card-title">${escapeHtml(site.name)}</h3>
         <p class="card-desc">${escapeHtml(site.desc)}</p>
         <div class="card-tags">${tagLabels}</div>
+    `;
+
+    card.onclick = () => {
+        window.open(site.url, '_blank');
+    };
+
+    return card;
+}
+
+// ==================== 大佬工作流卡片 ====================
+function createProWorkflowCard(site) {
+    const card = document.createElement('div');
+    card.className = 'site-card pro-workflow-card';
+    card.dataset.id = site.id;
+
+    const proInfo = site.proInfo;
+
+    // 工具标签
+    const toolTags = proInfo.tools.slice(0, 4).map(tool =>
+        `<span class="pro-tool-tag">${escapeHtml(tool)}</span>`
+    ).join('');
+
+    // 检查是否已在工作流中
+    const workflows = getWorkflowsForSite(site.id);
+    const inWorkflow = workflows.length > 0;
+
+    card.innerHTML = `
+        <div class="card-header pro-header">
+            <div class="pro-avatar">${site.icon || '👤'}</div>
+            <div class="card-actions">
+                <button class="action-btn tooltip-btn" onclick="event.stopPropagation(); copyUrl('${site.url}')" data-tooltip="${t('tooltip.copyUrl')}">📋</button>
+                <button class="action-btn ${inWorkflow ? 'active' : ''} tooltip-btn" onclick="event.stopPropagation(); showWorkflowModal('${site.id}')" data-tooltip="${t('tooltip.addToWorkflow')}">${inWorkflow ? '✓' : '+'}</button>
+            </div>
+        </div>
+        <div class="pro-info">
+            <h3 class="card-title pro-name">${escapeHtml(proInfo.name)}</h3>
+            <p class="pro-title">${escapeHtml(proInfo.title)}</p>
+        </div>
+        <p class="card-desc pro-desc">${escapeHtml(site.desc)}</p>
+        <div class="pro-tools">
+            <span class="pro-tools-label">工具栈:</span>
+            <div class="pro-tools-list">${toolTags}</div>
+        </div>
+        <div class="pro-philosophy">
+            <span class="pro-philosophy-icon">💡</span>
+            <span class="pro-philosophy-text">${escapeHtml(proInfo.philosophy)}</span>
+        </div>
     `;
 
     card.onclick = () => {
@@ -525,4 +599,367 @@ function getRandomRecommendation() {
     const randomSites = getRandomSites(3);
     const siteNames = randomSites.map(s => s.name).join(', ');
     showToast(`💡 试试: ${siteNames}`);
+}
+
+// ==================== 工作流功能 ====================
+const MAX_WORKFLOWS = 6;
+
+// 获取工作流数据
+function getWorkflows() {
+    return JSON.parse(localStorage.getItem('devnav_workflows') || '[]');
+}
+
+// 保存工作流数据
+function saveWorkflows(workflows) {
+    localStorage.setItem('devnav_workflows', JSON.stringify(workflows));
+}
+
+// 创建工作流
+function createWorkflow(name) {
+    const workflows = getWorkflows();
+    if (workflows.length >= MAX_WORKFLOWS) {
+        showToast(`最多只能创建 ${MAX_WORKFLOWS} 个工作流`);
+        return false;
+    }
+
+    const workflow = {
+        id: 'wf_' + Date.now(),
+        name: name,
+        sites: [],
+        createdAt: new Date().toISOString()
+    };
+
+    workflows.push(workflow);
+    saveWorkflows(workflows);
+    showToast('工作流创建成功');
+    return true;
+}
+
+// 删除工作流
+function deleteWorkflow(workflowId) {
+    let workflows = getWorkflows();
+    workflows = workflows.filter(wf => wf.id !== workflowId);
+    saveWorkflows(workflows);
+    showToast('工作流已删除');
+
+    if (currentView === 'workflow') {
+        renderWorkflowView();
+    }
+}
+
+// 添加网站到工作流
+function addToWorkflow(siteId, workflowId) {
+    const workflows = getWorkflows();
+    const workflow = workflows.find(wf => wf.id === workflowId);
+
+    if (!workflow) {
+        showToast('工作流不存在');
+        return false;
+    }
+
+    if (workflow.sites.includes(siteId)) {
+        showToast('该网站已在工作流中');
+        return false;
+    }
+
+    workflow.sites.push(siteId);
+    saveWorkflows(workflows);
+    showToast(`已添加到 "${workflow.name}"`);
+    return true;
+}
+
+// 从工作流移除网站
+function removeFromWorkflow(siteId, workflowId) {
+    const workflows = getWorkflows();
+    const workflow = workflows.find(wf => wf.id === workflowId);
+
+    if (!workflow) return;
+
+    workflow.sites = workflow.sites.filter(id => id !== siteId);
+    saveWorkflows(workflows);
+    showToast('已从工作流移除');
+
+    if (currentView === 'workflow') {
+        renderWorkflowView();
+    }
+}
+
+// 检查网站是否在工作流中
+function isInWorkflow(siteId, workflowId) {
+    const workflows = getWorkflows();
+    const workflow = workflows.find(wf => wf.id === workflowId);
+    return workflow ? workflow.sites.includes(siteId) : false;
+}
+
+// 获取网站所在的工作流
+function getWorkflowsForSite(siteId) {
+    const workflows = getWorkflows();
+    return workflows.filter(wf => wf.sites.includes(siteId));
+}
+
+// 显示工作流选择弹窗
+function showWorkflowModal(siteId) {
+    const workflows = getWorkflows();
+    const existing = document.querySelector('.workflow-modal');
+    if (existing) existing.remove();
+
+    const modal = document.createElement('div');
+    modal.className = 'workflow-modal';
+
+    let content = `
+        <div class="workflow-modal-content">
+            <div class="workflow-modal-header">
+                <h3>添加到工作流</h3>
+                <button class="workflow-modal-close" onclick="closeWorkflowModal()">×</button>
+            </div>
+            <div class="workflow-modal-body">
+    `;
+
+    if (workflows.length === 0) {
+        content += `<p class="workflow-empty">还没有工作流，先创建一个吧</p>`;
+    } else {
+        content += `<div class="workflow-list">`;
+        workflows.forEach(wf => {
+            const isAdded = isInWorkflow(siteId, wf.id);
+            content += `
+                <div class="workflow-item ${isAdded ? 'added' : ''}" onclick="toggleSiteInWorkflow('${siteId}', '${wf.id}')">
+                    <span class="workflow-name">${escapeHtml(wf.name)}</span>
+                    <span class="workflow-count">${wf.sites.length}</span>
+                    ${isAdded ? '<span class="workflow-check">✓</span>' : ''}
+                </div>
+            `;
+        });
+        content += `</div>`;
+    }
+
+    // 创建新工作流
+    if (workflows.length < MAX_WORKFLOWS) {
+        content += `
+            <div class="workflow-create">
+                <input type="text" id="newWorkflowName" placeholder="新工作流名称" maxlength="20">
+                <button onclick="createWorkflowFromModal('${siteId}')">创建</button>
+            </div>
+        `;
+    }
+
+    content += `
+            </div>
+        </div>
+    `;
+
+    modal.innerHTML = content;
+    document.body.appendChild(modal);
+
+    // 点击外部关闭
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeWorkflowModal();
+    });
+
+    // 聚焦输入框并添加回车事件
+    setTimeout(() => {
+        const input = document.getElementById('newWorkflowName');
+        if (input) {
+            input.focus();
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    createWorkflowFromModal(siteId);
+                }
+            });
+        }
+    }, 100);
+}
+
+// 关闭工作流弹窗
+function closeWorkflowModal() {
+    const modal = document.querySelector('.workflow-modal');
+    if (modal) modal.remove();
+}
+
+// 在弹窗中创建工作流
+function createWorkflowFromModal(siteId) {
+    const input = document.getElementById('newWorkflowName');
+    const name = input.value.trim();
+
+    if (!name) {
+        showToast('请输入工作流名称');
+        return;
+    }
+
+    if (createWorkflow(name)) {
+        // 创建成功后自动添加网站
+        const workflows = getWorkflows();
+        const newWorkflow = workflows[workflows.length - 1];
+        addToWorkflow(siteId, newWorkflow.id);
+        closeWorkflowModal();
+    }
+}
+
+// 切换网站在工作流中的状态
+function toggleSiteInWorkflow(siteId, workflowId) {
+    if (isInWorkflow(siteId, workflowId)) {
+        removeFromWorkflow(siteId, workflowId);
+    } else {
+        addToWorkflow(siteId, workflowId);
+    }
+    // 刷新弹窗
+    showWorkflowModal(siteId);
+}
+
+// 渲染工作流视图
+function renderWorkflowView() {
+    const mainContent = document.getElementById('mainContent');
+    mainContent.innerHTML = '';
+
+    const title = document.createElement('h2');
+    title.className = 'view-title';
+    title.textContent = '我的工作流';
+    mainContent.appendChild(title);
+
+    const workflows = getWorkflows();
+
+    // 创建工作流按钮
+    if (workflows.length < MAX_WORKFLOWS) {
+        const createSection = document.createElement('div');
+        createSection.className = 'workflow-create-section';
+        createSection.innerHTML = `
+            <input type="text" id="workflowNameInput" placeholder="输入工作流名称" maxlength="20" onkeypress="handleWorkflowInputKeypress(event)">
+            <button onclick="createWorkflowFromView()">创建工作流</button>
+        `;
+        mainContent.appendChild(createSection);
+    }
+
+    if (workflows.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = `
+            <div class="empty-icon">📁</div>
+            <p>还没有工作流</p>
+            <p class="empty-tip">创建工作流来整理你的工具</p>
+        `;
+        mainContent.appendChild(empty);
+        return;
+    }
+
+    // 渲染每个工作流
+    workflows.forEach(workflow => {
+        const section = document.createElement('section');
+        section.className = 'workflow-folder';
+
+        const header = document.createElement('div');
+        header.className = 'workflow-folder-header';
+        header.innerHTML = `
+            <div class="workflow-folder-info">
+                <span class="workflow-folder-icon">📁</span>
+                <span class="workflow-folder-name">${escapeHtml(workflow.name)}</span>
+                <span class="workflow-folder-count">${workflow.sites.length}</span>
+            </div>
+            <button class="workflow-delete-btn" onclick="deleteWorkflow('${workflow.id}')" title="删除工作流">🗑</button>
+        `;
+        section.appendChild(header);
+
+        if (workflow.sites.length === 0) {
+            const emptySites = document.createElement('div');
+            emptySites.className = 'workflow-sites-empty';
+            emptySites.textContent = '暂无网站，从模块中添加';
+            section.appendChild(emptySites);
+        } else {
+            const grid = document.createElement('div');
+            grid.className = 'module-grid';
+
+            workflow.sites.forEach(siteId => {
+                const site = SITES_DATABASE.find(s => s.id === siteId);
+                if (site) {
+                    const card = createWorkflowSiteCard(site, workflow.id);
+                    grid.appendChild(card);
+                }
+            });
+
+            section.appendChild(grid);
+        }
+
+        mainContent.appendChild(section);
+    });
+}
+
+// 处理工作流输入框回车事件
+function handleWorkflowInputKeypress(e) {
+    if (e.key === 'Enter') {
+        createWorkflowFromView();
+    }
+}
+
+// 在工作流视图中创建工作流
+function createWorkflowFromView() {
+    const input = document.getElementById('workflowNameInput');
+    const name = input.value.trim();
+
+    if (!name) {
+        showToast('请输入工作流名称');
+        return;
+    }
+
+    if (createWorkflow(name)) {
+        input.value = '';
+        renderWorkflowView();
+    }
+}
+
+// 创建工作流专用卡片（带移除按钮）
+function createWorkflowSiteCard(site, workflowId) {
+    const card = document.createElement('div');
+    card.className = 'site-card';
+    card.dataset.id = site.id;
+
+    const tagLabels = site.tags.slice(0, 3).map(tag =>
+        `<span class="tag">${getTagLabel(tag)}</span>`
+    ).join('');
+
+    card.innerHTML = `
+        <div class="card-header">
+            <div class="card-icon">${site.icon || '🔗'}</div>
+            <div class="card-actions">
+                <button class="action-btn tooltip-btn" onclick="event.stopPropagation(); copyUrl('${site.url}')" data-tooltip="${t('tooltip.copyUrl')}">📋</button>
+                <button class="action-btn tooltip-btn" onclick="event.stopPropagation(); removeFromWorkflow('${site.id}', '${workflowId}')" data-tooltip="${t('tooltip.removeFromWorkflow')}">✕</button>
+            </div>
+        </div>
+        <h3 class="card-title">${escapeHtml(site.name)}</h3>
+        <p class="card-desc">${escapeHtml(site.desc)}</p>
+        <div class="card-tags">${tagLabels}</div>
+    `;
+
+    card.onclick = () => {
+        window.open(site.url, '_blank');
+    };
+
+    return card;
+}
+
+// ==================== 大佬工作流视图 ====================
+function renderProWorkflowsView() {
+    const mainContent = document.getElementById('mainContent');
+    mainContent.innerHTML = '';
+
+    const title = document.createElement('h2');
+    title.className = 'view-title';
+    title.textContent = t('views.proworkflows');
+    mainContent.appendChild(title);
+
+    // 添加介绍文字
+    const intro = document.createElement('p');
+    intro.className = 'proworkflows-intro';
+    intro.innerHTML = t('proworkflows.intro');
+    mainContent.appendChild(intro);
+
+    // 获取所有大佬工作流网站
+    const proSites = SITES_DATABASE.filter(site => site.tags.includes('proworkflows'));
+
+    const grid = document.createElement('div');
+    grid.className = 'module-grid';
+
+    proSites.forEach(site => {
+        const card = createProWorkflowCard(site);
+        grid.appendChild(card);
+    });
+
+    mainContent.appendChild(grid);
 }

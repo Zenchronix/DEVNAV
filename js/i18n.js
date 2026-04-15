@@ -12,6 +12,8 @@ const I18N = {
             modules: '模块浏览',
             popular: '热门推荐',
             all: '全部网站',
+            workflow: '我的工作流',
+            proworkflows: '大佬工作流',
         },
 
         // 操作
@@ -49,6 +51,7 @@ const I18N = {
             learning: '学习资源',
             community: '技术社区',
             api: 'API / 数据',
+            proworkflows: '大佬工作流',
         },
 
         // 模块描述
@@ -63,6 +66,7 @@ const I18N = {
             learning: '教程、文档、在线课程、技术博客',
             community: '代码托管、技术社区、问答平台',
             api: '第三方API、数据服务、测试工具',
+            proworkflows: '知名开发者的工具链、工作流与效率配置推荐',
         },
 
         // 提示
@@ -81,11 +85,24 @@ const I18N = {
             search: '搜索结果',
             popular: '热门推荐',
             all: '全部网站',
+            proworkflows: '大佬工作流',
         },
 
         // 单位
         units: {
             sites: '个网站',
+        },
+
+        // 工具提示
+        tooltip: {
+            copyUrl: '复制链接',
+            addToWorkflow: '加入工作流',
+            removeFromWorkflow: '从工作流移除',
+        },
+
+        // 大佬工作流
+        proworkflows: {
+            intro: '探索知名开发者的工具链、工作流配置和效率哲学。点击卡片访问他们的主页，或加入你的工作流收藏。',
         },
     },
 
@@ -99,6 +116,8 @@ const I18N = {
             modules: 'Modules',
             popular: 'Popular',
             all: 'All Sites',
+            workflow: 'My Workflows',
+            proworkflows: 'Pro Workflows',
         },
 
         // Actions
@@ -136,6 +155,7 @@ const I18N = {
             learning: 'Learning',
             community: 'Community',
             api: 'API / Data',
+            proworkflows: 'Pro Workflows',
         },
 
         // Module Descriptions
@@ -150,6 +170,7 @@ const I18N = {
             learning: 'Tutorials, docs, courses & tech blogs',
             community: 'Code hosting, tech communities & forums',
             api: 'Third-party APIs, data services & testing tools',
+            proworkflows: 'Famous developers\' toolchain, workflows & productivity setups',
         },
 
         // Toast Messages
@@ -168,11 +189,24 @@ const I18N = {
             search: 'Search Results',
             popular: 'Popular',
             all: 'All Sites',
+            proworkflows: 'Pro Workflows',
         },
 
         // Units
         units: {
             sites: 'sites',
+        },
+
+        // Tooltip
+        tooltip: {
+            copyUrl: 'Copy URL',
+            addToWorkflow: 'Add to Workflow',
+            removeFromWorkflow: 'Remove from Workflow',
+        },
+
+        // Pro Workflows
+        proworkflows: {
+            intro: 'Explore famous developers\' toolchain, workflow configurations, and productivity philosophies. Click cards to visit their homepages or add to your workflow collection.',
         },
     },
 };
@@ -218,6 +252,12 @@ function updateUI() {
     document.querySelector('#btnModules .nav-text').textContent = t('nav.modules');
     document.querySelector('#btnPopular .nav-text').textContent = t('nav.popular');
     document.querySelector('#btnAll .nav-text').textContent = t('nav.all');
+
+    const btnWorkflowText = document.querySelector('#btnWorkflow .nav-text');
+    if (btnWorkflowText) btnWorkflowText.textContent = t('nav.workflow');
+
+    const btnProWorkflowsText = document.querySelector('#btnProWorkflows .nav-text');
+    if (btnProWorkflowsText) btnProWorkflowsText.textContent = t('nav.proworkflows');
 
     // 更新操作按钮
     const actionBtns = document.querySelectorAll('.sidebar-action-btn');

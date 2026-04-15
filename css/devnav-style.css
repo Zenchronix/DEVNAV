@@ -839,13 +839,482 @@ body::after {
   background: var(--glass-border-hover);
 }
 
+/* ==================== 工作流样式 ==================== */
+
+/* 工作流创建区域 */
+.workflow-create-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+}
+
+.workflow-create-section input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 13px;
+  transition: all var(--transition-fast);
+}
+
+.workflow-create-section input:focus {
+  outline: none;
+  border-color: var(--glass-border-hover);
+  background: var(--glass-bg-hover);
+}
+
+.workflow-create-section input::placeholder {
+  color: var(--text-muted);
+}
+
+.workflow-create-section button {
+  padding: 10px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.workflow-create-section button:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--text-primary);
+}
+
+/* 工作流文件夹 */
+.workflow-folder {
+  margin-bottom: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.workflow-folder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--glass-bg-hover);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.workflow-folder-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workflow-folder-icon {
+  font-size: 16px;
+}
+
+.workflow-folder-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.workflow-folder-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--glass-bg);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.workflow-delete-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.workflow-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.workflow-sites-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* 工作流弹窗 */
+.workflow-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.workflow-modal-content {
+  width: 90%;
+  max-width: 400px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.workflow-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.workflow-modal-header h3 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.workflow-modal-close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.workflow-modal-close:hover {
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+}
+
+.workflow-modal-body {
+  padding: 16px 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.workflow-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+.workflow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workflow-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.workflow-item:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.workflow-item.added {
+  background: rgba(34, 197, 94, 0.05);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.workflow-item.added:hover {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.workflow-name {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.workflow-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.workflow-check {
+  font-size: 12px;
+  color: #22c55e;
+}
+
+.workflow-create {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  gap: 8px;
+}
+
+.workflow-create input {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.workflow-create input:focus {
+  outline: none;
+  border-color: var(--glass-border-hover);
+}
+
+.workflow-create button {
+  padding: 10px 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.workflow-create button:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-primary);
+}
+
+/* 卡片工作流按钮激活状态 */
+.action-btn.active {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+/* ==================== 大佬工作流视图 ==================== */
+.proworkflows-intro {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  line-height: 1.6;
+}
+
+/* ==================== 大佬工作流卡片 ==================== */
+.pro-workflow-card {
+  background: linear-gradient(145deg, rgba(245, 175, 25, 0.05), rgba(241, 39, 17, 0.03));
+  border: 1px solid rgba(245, 175, 25, 0.15);
+}
+
+.pro-workflow-card:hover {
+  background: linear-gradient(145deg, rgba(245, 175, 25, 0.08), rgba(241, 39, 17, 0.05));
+  border-color: rgba(245, 175, 25, 0.25);
+  box-shadow: 0 4px 20px rgba(245, 175, 25, 0.1);
+}
+
+.pro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.pro-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.pro-workflow-card:hover .pro-avatar {
+  transform: scale(1.1);
+  border-color: rgba(245, 175, 25, 0.4);
+}
+
+.pro-info {
+  margin-bottom: 8px;
+}
+
+.pro-name {
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #f5af19, #f12711);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pro-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+
+.pro-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.pro-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pro-tools-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pro-tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pro-tool-tag {
+  font-size: 10px;
+  color: rgba(245, 175, 25, 0.9);
+  background: rgba(245, 175, 25, 0.1);
+  border: 1px solid rgba(245, 175, 25, 0.2);
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  transition: all var(--transition-fast);
+}
+
+.pro-tool-tag:hover {
+  background: rgba(245, 175, 25, 0.15);
+  border-color: rgba(245, 175, 25, 0.3);
+}
+
+.pro-philosophy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.pro-philosophy-icon {
+  font-size: 12px;
+}
+
+.pro-philosophy-text {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-style: italic;
+  line-height: 1.4;
+}
+
 /* ==================== 选择文本 ==================== */
 ::selection {
   background: rgba(99, 102, 241, 0.3);
   color: var(--text-primary);
 }
 
-/* ==================== 响应式 ==================== */
+/* ==================== 工具提示 (Tooltip) ==================== */
+.tooltip-btn {
+  position: relative;
+}
+
+.tooltip-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1000;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Tooltip 下方小箭头 */
+.tooltip-btn::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid var(--glass-border);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1001;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tooltip-btn:hover::after,
+.tooltip-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 响应式调整 */
 @media (max-width: 1024px) {
   .sidebar {
     transform: translateX(-100%);
@@ -857,6 +1326,11 @@ body::after {
 
   .module-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tooltip-btn::after {
+    font-size: 10px;
+    padding: 5px 8px;
   }
 }
 
@@ -871,5 +1345,13 @@ body::after {
 
   .header {
     padding: 0 20px;
+  }
+
+  .tooltip-btn::after {
+    display: none;
+  }
+
+  .tooltip-btn::before {
+    display: none;
   }
 }
