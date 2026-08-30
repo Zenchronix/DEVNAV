@@ -1831,6 +1831,14 @@ const SITES_DATABASE = [
         tags: ['ai', 'devtools', 'search'],
         icon: '🔍'
     },
+    {
+        id: 'agent-qa',
+        name: 'Agent QA',
+        url: 'https://github.com/vostride/agent-qa',
+        desc: '通过CLI和MCP运行自然语言Web、移动端及API测试，并保留可回放的执行证据；当前版本采用FSL-1.1-ALv2，两年后转为Apache-2.0',
+        tags: ['ai', 'devtools', 'test', 'mobile'],
+        icon: '🧪'
+    },
 
     // ========== 大佬工作流推荐 ==========
     {
